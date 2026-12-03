@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d5280">
+  <title>Avant le guichet — Faso Relais</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/manifest.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="brand-mark">FR</div>
+    <div class="brand-copy"><strong>Avant le guichet</strong><small>Faso Relais · Guide de préparation</small></div>
+    <button class="icon-button" id="infoButton" aria-label="Informations" title="Informations">i</button>
+  </header>
+
+  <main class="shell">
+    <div id="demoBanner" class="banner">
+      <span class="banner-icon">!</span>
+      <div><strong>Exercice de démonstration</strong><small>La commune, le guichet et les pièces affichés sont fictifs. Aucune demande réelle n'est effectuée.</small></div>
+    </div>
+    <div id="expiryBanner" class="banner warning hidden">
+      <span class="banner-icon">!</span>
+      <div><strong>Cette fiche n'est plus à jour</strong><small>Vérifiez les informations auprès du service avant de vous déplacer.</small></div>
+    </div>
+
+    <!-- Écran 1 : choix de la langue, sans compte ni collecte de données. -->
+    <section class="screen active" id="screen-home">
+      <div class="intro-illustration">
+        <div class="illustration-circle"><span>✓</span></div>
+        <div class="intro-kicker">PRÉPAREZ VOTRE VISITE</div>
+        <h1>Avant de vous déplacer,<br>vérifiez ce qu'il vous faut.</h1>
+        <p>Un guide simple qui vous accompagne étape par étape, dans la langue de votre choix.</p>
+      </div>
+      <div class="panel">
+        <h2>Choisissez votre langue</h2>
+        <p class="muted">L'application peut lire les consignes à voix haute.</p>
+        <div class="language-options">
+          <button class="language-card selected" data-language="fr"><span class="flag">FR</span><span><b>Français</b><small>Continuer en français</small></span><span class="radio"></span></button>
+          <button class="language-card" data-language="mo"><span class="flag mo">MŌ</span><span><b>Mooré</b><small>Continuer en mooré</small></span><span class="radio"></span></button>
+        </div>
+        <button class="primary full" id="homeContinue">Continuer <span>→</span></button>
+        <div class="privacy-note"><span>◈</span> Aucune inscription. Aucune donnée personnelle demandée. Fonctionne hors ligne.</div>
+      </div>
+
+      <!-- Assistant vocal : transcription dans le navigateur, sans serveur distant. -->
+      <div class="voice-card" aria-labelledby="voiceTitle">
+        <div class="voice-heading"><span class="voice-icon">🎙</span><div><h2 id="voiceTitle">Parler à Faso Relais</h2><p class="muted">Posez votre question oralement ou écrivez-la.</p></div></div>
+        <button class="mic-button" id="voiceStart" type="button"><span aria-hidden="true">🎤</span> <b>Appuyer pour parler</b></button>
+        <p class="voice-status" id="voiceStatus" role="status" aria-live="polite">Le microphone sera activé uniquement lorsque vous appuierez sur le bouton.</p>
+        <label class="voice-label" for="voiceTranscript">Texte reconnu (modifiable)</label>
+        <textarea id="voiceTranscript" rows="3" placeholder="Votre question apparaîtra ici après la dictée…"></textarea>
+        <div class="voice-actions">
+          <button class="secondary" id="voiceClear" type="button">Effacer</button>
+          <button class="primary" id="voiceSend" type="button">Envoyer ma question</button>
+        </div>
+        <div class="voice-response hidden" id="voiceResponse" aria-live="polite"></div>
+        <button class="listen hidden" id="voiceReadResponse" type="button">🔊 Écouter la réponse</button>
+        <p class="voice-disclaimer">Prototype : la reconnaissance dépend du navigateur et de la connexion. Le mooré n'est pas encore pris en charge par la reconnaissance vocale native. Les réponses affichées sont des démonstrations, pas des réponses officielles.</p>
+      </div>
+    </section>
+
+    <!-- Écran 2 : présentation de la fiche de démarche. -->
+    <section class="screen" id="screen-process">
+      <div class="screen-heading"><button class="back" data-back="home">←</button><div><small>ÉTAPE 1 SUR 3</small><h1>Votre démarche</h1></div><button class="lang-switch" id="languageSwitch">FR</button></div>
+      <div class="content-card">
+        <div class="doc-icon">▤</div>
+        <span class="eyebrow">OBJET DE LA VISITE</span>
+        <h2 id="processTitle"></h2>
+        <p class="muted" id="processScope"></p>
+        <div class="detail-row"><span class="detail-icon">⌖</span><div><small>COMMUNE</small><b id="commune"></b></div></div>
+        <div class="detail-row"><span class="detail-icon">⌂</span><div><small>OÙ VOUS PRÉSENTER</small><b id="landmark"></b></div></div>
+        <div class="detail-row"><span class="detail-icon">▣</span><div><small>SERVICE</small><b id="service"></b></div></div>
+      </div>
+      <button class="primary full" id="startPreparation">Commencer la préparation <span>→</span></button>
+      <p class="center muted tiny">Cette fiche de démonstration ne remplace pas les consignes d'un service public.</p>
+    </section>
+
+    <!-- Écran 3 : un élément par écran, sans réponse précochée. -->
+    <section class="screen" id="screen-preparation">
+      <div class="screen-heading"><button class="back" id="prepBack">←</button><div><small>VÉRIFICATION DES PIÈCES</small><h1>Préparation</h1></div><button class="lang-switch" id="prepLanguage">FR</button></div>
+      <div class="progress-meta"><span id="stepCounter">Élément 1 sur 3</span><span id="progressPercent">33 %</span></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <div class="prep-card">
+        <div class="pictogram-wrap"><img id="stepPicture" alt="Pictogramme de la pièce à vérifier"></div>
+        <div class="step-label">PIÈCE À VÉRIFIER</div>
+        <h2 id="stepQuestion"></h2>
+        <p id="stepName" class="muted"></p>
+        <button class="listen" id="repeatQuestion">◖ Réécouter la question</button>
+        <div class="choice-buttons">
+          <button class="choice yes" id="haveIt"><span>✓</span><b>Je l'ai</b></button>
+          <button class="choice no" id="missingIt"><span>×</span><b>Il me manque</b></button>
+        </div>
+        <p class="tiny muted center" id="savedAnswer"></p>
+      </div>
+      <div class="step-navigation"><button class="text-button" id="previousStep">← Précédent</button><button class="text-button" id="nextStep">Suivant →</button></div>
+    </section>
+
+    <!-- Écran 4 : bilan des pièces et repère du guichet. -->
+    <section class="screen" id="screen-result">
+      <div class="screen-heading"><button class="back" data-back="preparation">←</button><div><small>ÉTAPE 3 SUR 3</small><h1>Votre résultat</h1></div><button class="lang-switch" id="resultLanguage">FR</button></div>
+      <div id="allPresent" class="success-card hidden"><div class="success-symbol">✓</div><h2>Vous avez coché tous les éléments de cette liste.</h2></div>
+      <div id="remainingSummary" class="summary-card">
+        <div class="summary-number" id="remainingCount">0</div>
+        <div><b>élément(s) à vérifier</b><small>Consultez la liste avant de vous déplacer.</small></div>
+      </div>
+      <div class="result-group" id="missingGroup"><h3>À prendre avant de partir</h3><div id="missingList"></div></div>
+      <div class="result-group" id="unconfirmedGroup"><h3>Pas encore confirmé</h3><div id="unconfirmedList"></div></div>
+      <div class="content-card destination">
+        <span class="eyebrow">PROCHAINE ÉTAPE</span><h2>Où vous présenter</h2>
+        <div class="detail-row"><span class="detail-icon">⌖</span><div><b id="resultLandmark"></b></div></div>
+        <p class="muted" id="resultService"></p>
+        <div class="source-box"><b>Traçabilité de la fiche</b><p id="resultSource"></p><small id="resultVersion"></small></div>
+      </div>
+      <button class="secondary full" id="replayResult">◖ Réécouter le résultat</button>
+      <button class="secondary full" id="editAnswers">Modifier mes réponses</button>
+      <button class="primary full" id="restart">Recommencer pour une autre personne ↻</button>
+    </section>
+
+    <!-- Écran 5 : transparence sur le fonctionnement et les limites. -->
+    <section class="screen" id="screen-info">
+      <div class="screen-heading"><button class="back" data-back="home">←</button><div><small>À PROPOS</small><h1>Informations</h1></div></div>
+      <div class="content-card info-content">
+        <h2>Ce que fait cette application</h2>
+        <p>Elle prépare votre visite au guichet : une question par pièce à préparer, puis la liste de ce qui vous manque et l'endroit où vous devez vous présenter. Elle informe ; c'est le service public qui décide si votre dossier est recevable.</p>
+        <h2>Fonctionnement</h2>
+        <p>Aucun compte, aucun serveur, aucun abonnement, aucune publicité, aucune localisation. Vous répondez en touchant l'écran. Tout le contenu est dans l'application : elle fonctionne hors ligne.</p>
+        <h2>Contenu de cette version</h2>
+        <p id="infoVersion"></p>
+        <div class="warning-inline">Cette version est une démonstration : la commune, le guichet et les pièces sont fictifs. Aucun service réel n'est concerné.</div>
+        <h2>Voix</h2>
+        <p>Les enregistrements sont des voix de démonstration. Elles n'ont pas encore été validées par un locuteur natif : ce point doit être vérifié avant toute diffusion.</p>
+        <h2>Options de test</h2>
+        <label class="switch-row"><span><b>Simuler une fiche périmée</b><small>Affiche un avertissement avant le déplacement.</small></span><input type="checkbox" id="simulateExpiry"></label>
+        <label class="switch-row"><span><b>Simuler un son manquant</b><small>Le texte reste visible si un fichier audio est absent.</small></span><input type="checkbox" id="simulateMissingAudio"></label>
+        <p class="muted tiny">Les réponses sont conservées en mémoire pendant la session et effacées lorsque vous recommencez pour une autre personne.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="audioPlayer" preload="none"></audio>
+  <footer>Faso Relais · Prototype web inspiré du projet Kiibaré Android · Démonstration fictive</footer>
+</body>
+</html>
